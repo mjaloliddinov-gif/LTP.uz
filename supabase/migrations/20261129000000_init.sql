@@ -119,7 +119,7 @@ create policy "o'qituvchi javoblarni ko'radi" on public.answers
 -- ---------------------------------------------------------------- yordamchi
 
 create or replace function public.touch_updated_at() returns trigger
-language plpgsql as $$
+language plpgsql set search_path = public as $$
 begin
   new.updated_at := now();
   return new;
