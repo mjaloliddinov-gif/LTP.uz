@@ -1,0 +1,22 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-nunito), ui-sans-serif, system-ui, sans-serif;
+}
+
+body {
+  min-height: 100dvh;
+  background-color: #eef2ff;
+  /* ikki rangli naqsh fon */
+  background-image: radial-gradient(#c7d2fe 1.5px, transparent 1.5px);
+  background-size: 22px 22px;
+  color: #1e1b4b;
+  font-family: var(--font-sans);
+}
+
+@keyframes pop {
+  0% { transform: scale(0.8); opacity: 0; }
+  60% { transform: scale(1.06); opacity: 1; }
+  100% { transform: scale(1); }
+}
+.animate-pop { animation: pop 0.35s ease-out; }
