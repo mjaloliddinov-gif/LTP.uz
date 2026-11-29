@@ -132,7 +132,7 @@ create trigger quiz_sets_touch before update on public.quiz_sets
 create or replace function public.create_game(
   p_set_id uuid, p_mode text, p_goal int default 20, p_duration_sec int default null
 ) returns public.games
-language plpgsql security definer set search_path = public as $$
+language plpgsql security definer set search_path = public, extensions as $$
 declare
   v_game public.games;
   v_code text;
@@ -162,7 +162,7 @@ begin
 end $$;
 
 create or replace function public.start_game(p_game_id uuid) returns void
-language plpgsql security definer set search_path = public as $$
+language plpgsql security definer set search_path = public, extensions as $$
 begin
   update games
      set status = 'playing',
@@ -174,7 +174,7 @@ end $$;
 
 -- O'yinni tugatish va g'olibni yozish (o'qituvchi yoki vaqt tugaganda)
 create or replace function public.finish_game(p_game_id uuid) returns void
-language plpgsql security definer set search_path = public as $$
+language plpgsql security definer set search_path = public, extensions as $$
 declare
   v_game games;
   v_a int; v_b int;
@@ -201,7 +201,7 @@ end $$;
 -- O'quvchi kod orqali qo'shiladi. Token faqat bir marta qaytariladi.
 create or replace function public.join_game(p_code text, p_nickname text, p_avatar text)
 returns json
-language plpgsql security definer set search_path = public as $$
+language plpgsql security definer set search_path = public, extensions as $$
 declare
   v_game games;
   v_player players;
@@ -235,7 +235,7 @@ end $$;
 
 create or replace function public._check_player(p_player_id uuid, p_token text)
 returns public.players
-language plpgsql security definer set search_path = public as $$
+language plpgsql security definer set search_path = public, extensions as $$
 declare v_player players;
 begin
   select p.* into v_player from players p
@@ -248,7 +248,7 @@ end $$;
 -- Savollarni to'g'ri javobsiz qaytaradi
 create or replace function public.get_player_questions(p_player_id uuid, p_token text)
 returns table (id uuid, text text, image_url text, choices text[], time_limit int)
-language plpgsql security definer set search_path = public as $$
+language plpgsql security definer set search_path = public, extensions as $$
 declare v_player players;
 begin
   v_player := _check_player(p_player_id, p_token);
@@ -263,7 +263,7 @@ end $$;
 create or replace function public.submit_answer(
   p_player_id uuid, p_token text, p_question_id uuid, p_choice int
 ) returns json
-language plpgsql security definer set search_path = public as $$
+language plpgsql security definer set search_path = public, extensions as $$
 declare
   v_player players;
   v_game games;
@@ -345,7 +345,7 @@ end $$;
 -- Bozor rejimi: tangaga yangi do'kon sotib olish
 create or replace function public.buy_upgrade(p_player_id uuid, p_token text)
 returns json
-language plpgsql security definer set search_path = public as $$
+language plpgsql security definer set search_path = public, extensions as $$
 declare
   v_player players;
   v_game games;
